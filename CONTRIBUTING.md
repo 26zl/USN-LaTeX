@@ -10,12 +10,11 @@ TeX Live, MacTeX og MiKTeX.
 
 Du trenger XeLaTeX (eller LuaLaTeX), `latexmk` og `biber`, som alle følger
 med TeX Live, MacTeX og MiKTeX, og skriften Times New Roman installert på
-maskinen. Overskriftsfonten Carlito følger med TeX Live. De binære filene
-(`fig/*.pdf`, `fig/*.png` og de ferdige PDF-ene) ligger i Git LFS, så
-installer `git-lfs` før du kloner:
+maskinen. Overskriftsfonten Carlito følger med TeX Live. Figurene og de
+ferdige PDF-ene ligger som vanlige filer i repoet (ikke Git LFS), slik at
+«Download ZIP» og import til Overleaf gir fungerende maler:
 
 ```sh
-git lfs install
 git clone https://github.com/26zl/USN-LaTeX.git
 cd USN-LaTeX
 ```

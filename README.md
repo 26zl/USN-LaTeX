@@ -37,7 +37,7 @@ make clean      # fjerner mellomfiler
 make distclean  # fjerner alt inkludert PDF-en
 ```
 
-Krever [XeLaTeX](https://en.wikipedia.org/wiki/XeTeX) eller [LuaLaTeX](https://en.wikipedia.org/wiki/LuaTeX) (følger med MacTeX, TeX Live og MiKTeX). Times New Roman må være installert som systemfont.
+Krever `latexmk`, `biber` og [XeLaTeX](https://en.wikipedia.org/wiki/XeTeX) eller [LuaLaTeX](https://en.wikipedia.org/wiki/LuaTeX) (følger med MacTeX, TeX Live og MiKTeX). Times New Roman må være installert som systemfont.
 
 ### Bygg begge fra dette repoet
 
