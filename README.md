@@ -87,7 +87,7 @@ Sett øverst i `.tex`-filen:
 \subtitle{En undertittel}
 ```
 
-Tittel, kandidat og type settes også inn som PDF-metadata. Flere kandidater skilles med `\\`, f.eks. `\candidate{Kandidat 1\\Kandidat 2}`. Hold tittelen til to linjer: lengre titler kommer ned i grafikken nederst på forsiden.
+Tittel, kandidat og type settes også inn som PDF-metadata. Flere kandidater skilles med `\\`, f.eks. `\candidate{Kandidat 1\\Kandidat 2}`. De får hver sin linje på forsiden, og komma mellom seg i bunnteksten og i metadataene. Hold tittelen til to linjer: lengre titler kommer ned i grafikken nederst på forsiden.
 
 For master, fyll i tillegg ut publisher-info-siden:
 

@@ -188,8 +188,9 @@
         at ([xshift=-2.5cm,yshift=-3.3cm]current page.north east)
         {\@faculty\\\@thesistype\\\@subjectinfo\\\@semester};
 
-      \node[anchor=north west, font=\sffamily, text width=14cm, align=left]
-        at ([xshift=2.5cm,yshift=-12cm]current page.north west)
+      % Anchored at the bottom, so that several candidates grow away from the title.
+      \node[anchor=south west, font=\sffamily, text width=14cm, align=left]
+        at ([xshift=2.5cm,yshift=-12.66cm]current page.north west)
         {\@candidate};
       % Title and subtitle share one node so a long title pushes the subtitle down.
       \node[anchor=north west, font=\sffamily, text width=14cm, align=left]
@@ -200,10 +201,24 @@
   \end{titlepage}
 }
 
-% --- PDF metadata, taken from the cover commands ---
-\AtBeginDocument{%
-  \hypersetup{pdftitle={\@title}, pdfauthor={\@candidate}, pdfsubject={\@thesistype}}%
-}
+% --- Title and candidates on one line, for the PDF metadata and the footer ---
+% \\ becomes a space in the title and a comma between candidates.
+\ExplSyntaxOn
+\tl_new:N \USN@title
+\tl_new:N \USN@candidates
+\cs_new_protected:Npn \USN_set_one_line:NNn #1#2#3
+  {
+    \tl_set_eq:NN #1 #2
+    \tl_replace_all:Nnn #1 { \\ ~ } {#3}
+    \tl_replace_all:Nnn #1 { \\ } {#3}
+  }
+\AtBeginDocument
+  {
+    \USN_set_one_line:NNn \USN@title \@title { ~ }
+    \USN_set_one_line:NNn \USN@candidates \@candidate { , ~ }
+    \hypersetup{ pdftitle={\USN@title}, pdfauthor={\USN@candidates}, pdfsubject={\@thesistype} }
+  }
+\ExplSyntaxOff
 
 % --- Page style for body pages ---
 \clearpairofpagestyles
@@ -212,7 +227,7 @@
 \setkomafont{pagenumber}{\sffamily\small\color{black}}
 % Room for a candidate line that wraps over two or three lines.
 \setlength{\footheight}{42pt}
-\ifoot*{\parbox[b]{0.38\textwidth}{\singlespacing\raggedright\@candidate}}
+\ifoot*{\parbox[b]{0.38\textwidth}{\singlespacing\raggedright\USN@candidates}}
 \cfoot*{\thepage}
 \ofoot*{\parbox[b]{0.38\textwidth}{\singlespacing\raggedleft\@semester}}
 \pagestyle{scrheadings}

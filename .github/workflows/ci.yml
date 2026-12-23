@@ -29,7 +29,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             latexmk biber texlive-xetex texlive-luatex texlive-latex-extra \
-            texlive-fonts-extra texlive-bibtex-extra texlive-lang-european texlive-science fonts-texgyre
+            texlive-fonts-extra texlive-bibtex-extra texlive-lang-european texlive-science fonts-texgyre \
+            poppler-utils
       - name: Build both templates
         run: |
           for dir in Theses/BSc Theses/Master; do
@@ -40,3 +41,11 @@ jobs:
           if grep -nE "undefined|Please \(re\)run|multiply defined" Theses/*/*Thesis.log; then
             exit 1
           fi
+      - name: Build with several candidates and check the PDF metadata
+        run: |
+          for dir in Theses/BSc Theses/Master; do
+            cd "$GITHUB_WORKSPACE/$dir"
+            sed 's/^\\candidate{.*/\\candidate{Kandidat 1\\\\Kandidat 2}/' ./*Thesis.tex > group.tex
+            latexmk -${{ matrix.engine }} -interaction=nonstopmode -halt-on-error group
+            pdfinfo group.pdf | grep -x 'Author: *Kandidat 1, Kandidat 2'
+          done
