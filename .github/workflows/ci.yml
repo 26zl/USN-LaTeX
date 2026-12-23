@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [xelatex, lualatex]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk biber texlive-xetex texlive-luatex texlive-latex-extra \
+            texlive-fonts-extra texlive-bibtex-extra texlive-lang-european
+      - name: Build both templates
+        run: |
+          for dir in Theses/BSc Theses/Master; do
+            make -C "$dir" LATEXMK="latexmk -${{ matrix.engine }} -interaction=nonstopmode -halt-on-error"
+          done
+      - name: Fail on unresolved references and citations
+        run: |
+          if grep -nE "undefined|Please \(re\)run|multiply defined" Theses/*/*Thesis.log; then
+            exit 1
+          fi
