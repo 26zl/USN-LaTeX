@@ -29,7 +29,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             latexmk biber texlive-xetex texlive-luatex texlive-latex-extra \
-            texlive-fonts-extra texlive-bibtex-extra texlive-lang-european
+            texlive-fonts-extra texlive-bibtex-extra texlive-lang-european fonts-texgyre
       - name: Build both templates
         run: |
           for dir in Theses/BSc Theses/Master; do

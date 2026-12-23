@@ -40,7 +40,7 @@ make LATEXMK="latexmk -lualatex"   # bygger med LuaLaTeX i stedet for XeLaTeX
 
 `clean` og `distclean` rører bare filene som hører til hoveddokumentet (`BScThesis` eller `MasterThesis`), ikke andre `.tex`- eller `.pdf`-filer i mappen.
 
-Krever `latexmk`, `biber`, [XeLaTeX](https://en.wikipedia.org/wiki/XeTeX) eller [LuaLaTeX](https://en.wikipedia.org/wiki/LuaTeX) og TeX Live-pakkene `biblatex-apa` og `carlito` (full TeX Live eller MacTeX; MiKTeX henter dem ved behov). Er Times New Roman ikke installert som systemfont, brukes TeX Gyre Termes.
+Krever `latexmk`, `biber`, [XeLaTeX](https://en.wikipedia.org/wiki/XeTeX) eller [LuaLaTeX](https://en.wikipedia.org/wiki/LuaTeX) og TeX Live-pakkene `biblatex-apa` og `carlito` (full TeX Live eller MacTeX; MiKTeX henter dem ved behov). Er Times New Roman ikke installert som systemfont, brukes TeX Gyre Termes. Den følger med full TeX Live og MacTeX; på Debian og Ubuntu er den i pakken `fonts-texgyre`.
 
 ### Bygg begge fra dette repoet
 
