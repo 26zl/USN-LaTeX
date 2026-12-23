@@ -9,7 +9,7 @@ Designgrunnlag: [USNs maler for oppgaveskriving](https://min.usn.no/startside-st
 ## Standardoppsett
 
 - **Sideformat:** A4 med 2,5 cm marger
-- **Brødtekst:** Times New Roman 12 pt
+- **Brødtekst:** Times New Roman 12 pt (TeX Gyre Termes, som er metrisk lik, brukes automatisk der Times New Roman ikke er installert)
 - **Linjeavstand:** 1,5
 - **Overskrifter og forside:** Carlito (sans-serif, USNs visuelle identitet)
 - **Språk:** norsk (bokmål)
@@ -24,8 +24,8 @@ Hver mal ligger som en **selvstendig undermappe** under `Theses/`. Du trenger ku
 
 1. Gå til [overleaf.com](https://www.overleaf.com) → New Project → Upload Project.
 2. Last opp som zip enten `Theses/BSc/`-mappen eller `Theses/Master/`-mappen.
-3. I Overleaf: Menu → Compiler → **XeLaTeX**.
-4. Kompiler.
+3. I Overleaf: Menu → Compiler → **XeLaTeX** (LuaLaTeX fungerer også; pdfLaTeX gjør det ikke).
+4. Kontroller at Menu → Main document er `BScThesis.tex` eller `MasterThesis.tex`, og kompiler.
 
 ### Eget repo / lokalt
 
@@ -33,11 +33,14 @@ Kopier én av undermappene (`Theses/BSc/` eller `Theses/Master/`) til ditt eget 
 
 ```sh
 make            # bygger PDF
-make clean      # fjerner mellomfiler
-make distclean  # fjerner alt inkludert PDF-en
+make clean      # fjerner mellomfilene latexmk har laget for hoveddokumentet
+make distclean  # fjerner i tillegg PDF-en og .bbl-filen
+make LATEXMK="latexmk -lualatex"   # bygger med LuaLaTeX i stedet for XeLaTeX
 ```
 
-Krever `latexmk`, `biber` og [XeLaTeX](https://en.wikipedia.org/wiki/XeTeX) eller [LuaLaTeX](https://en.wikipedia.org/wiki/LuaTeX) (følger med MacTeX, TeX Live og MiKTeX). Times New Roman må være installert som systemfont.
+`clean` og `distclean` rører bare filene som hører til hoveddokumentet (`BScThesis` eller `MasterThesis`), ikke andre `.tex`- eller `.pdf`-filer i mappen.
+
+Krever `latexmk`, `biber`, [XeLaTeX](https://en.wikipedia.org/wiki/XeTeX) eller [LuaLaTeX](https://en.wikipedia.org/wiki/LuaTeX) og TeX Live-pakkene `biblatex-apa` og `carlito` (full TeX Live eller MacTeX; MiKTeX henter dem ved behov). Er Times New Roman ikke installert som systemfont, brukes TeX Gyre Termes.
 
 ### Bygg begge fra dette repoet
 
@@ -84,6 +87,8 @@ Sett øverst i `.tex`-filen:
 \subtitle{En undertittel}
 ```
 
+Tittel, kandidat og type settes også inn som PDF-metadata. Flere kandidater skilles med `\\`, f.eks. `\candidate{Kandidat 1\\Kandidat 2}`. Hold tittelen til to linjer: lengre titler kommer ned i grafikken nederst på forsiden.
+
 For master, fyll i tillegg ut publisher-info-siden:
 
 ```latex
@@ -95,7 +100,7 @@ For master, fyll i tillegg ut publisher-info-siden:
 | Bruk | Kommando |
 |---|---|
 | Klikkbar overskrift i TOC (unummerert) | `\USNsection{Sammendrag}` |
-| Vedlegg (Vedlegg A, B, …) | `\USNappendix` foran `\section{...}` |
+| Vedlegg (Vedlegg A, B, …; figurer og tabeller der får nummer A.1, A.2, …) | `\USNappendix` foran `\section{...}` |
 | Bilder/figurer | `\includegraphics{...}` (legg filer i `fig/`) |
 | Tabeller | `\toprule`, `\midrule`, `\bottomrule` (booktabs) |
 | Lister | `\begin{itemize}[leftmargin=*]` (enumitem) |
