@@ -33,10 +33,13 @@
 \RequirePackage[norsk]{babel}
 
 % --- Fonts ---
-% Body: Times New Roman 12pt.
+% Body: Times New Roman 12pt, or the metric-compatible TeX Gyre Termes (shipped
+% with TeX Live) when Times New Roman is not installed, e.g. on Linux.
 % Headings and cover: Carlito (Calibri-equivalent), per USN visual identity.
 \RequirePackage{fontspec}
-\setmainfont{Times New Roman}
+\IfFontExistsTF{Times New Roman}%
+  {\setmainfont{Times New Roman}}%
+  {\setmainfont{TeX Gyre Termes}}
 \RequirePackage{carlito}
 
 % --- Line spacing: 1.5 ---
@@ -131,10 +134,14 @@
 
 % --- Appendix mechanism ---
 % Call \USNappendix before the first appendix \section{...} to switch
-% numbering to "Vedlegg A", "Vedlegg B", etc.
+% numbering to "Vedlegg A", "Vedlegg B", etc. Floats and equations there are
+% numbered A.1, A.2, ... so the entries in the lists of figures and tables fit.
 \newcommand{\USNappendix}{%
   \appendix
   \renewcommand{\thesection}{Vedlegg \Alph{section}}%
+  \renewcommand{\thefigure}{\Alph{section}.\arabic{figure}}%
+  \renewcommand{\thetable}{\Alph{section}.\arabic{table}}%
+  \renewcommand{\theequation}{\Alph{section}.\arabic{equation}}%
 }
 
 % --- Unnumbered section that appears in TOC and is clickable ---
@@ -181,29 +188,48 @@
         at ([xshift=-2.5cm,yshift=-3.3cm]current page.north east)
         {\@faculty\\\@thesistype\\\@subjectinfo\\\@semester};
 
-      \node[anchor=north west, font=\sffamily, text width=14cm]
-        at ([xshift=2.5cm,yshift=-12cm]current page.north west)
+      % Anchored at the bottom, so that several candidates grow away from the title.
+      \node[anchor=south west, font=\sffamily, text width=14cm, align=left]
+        at ([xshift=2.5cm,yshift=-12.66cm]current page.north west)
         {\@candidate};
-      \node[anchor=north west, font=\sffamily\bfseries\fontsize{36}{42}\selectfont,
-            text width=14cm]
+      % Title and subtitle share one node so a long title pushes the subtitle down.
+      \node[anchor=north west, font=\sffamily, text width=14cm, align=left]
         at ([xshift=2.5cm,yshift=-13.5cm]current page.north west)
-        {\@title};
-      \node[anchor=north west, font=\sffamily, text width=14cm]
-        at ([xshift=2.5cm,yshift=-16cm]current page.north west)
-        {\@subtitle};
+        {{\bfseries\fontsize{36}{42}\selectfont\@title\par}\vspace{1.4cm}\@subtitle};
     \end{tikzpicture}
     \end{spacing}
   \end{titlepage}
 }
+
+% --- Title and candidates on one line, for the PDF metadata and the footer ---
+% \\ becomes a space in the title and a comma between candidates.
+\ExplSyntaxOn
+\tl_new:N \USN@title
+\tl_new:N \USN@candidates
+\cs_new_protected:Npn \USN_set_one_line:NNn #1#2#3
+  {
+    \tl_set_eq:NN #1 #2
+    \tl_replace_all:Nnn #1 { \\ ~ } {#3}
+    \tl_replace_all:Nnn #1 { \\ } {#3}
+  }
+\AtBeginDocument
+  {
+    \USN_set_one_line:NNn \USN@title \@title { ~ }
+    \USN_set_one_line:NNn \USN@candidates \@candidate { , ~ }
+    \hypersetup{ pdftitle={\USN@title}, pdfauthor={\USN@candidates}, pdfsubject={\@thesistype} }
+  }
+\ExplSyntaxOff
 
 % --- Page style for body pages ---
 \clearpairofpagestyles
 \KOMAoptions{footsepline=true}
 \setkomafont{pagefoot}{\sffamily\small\color{black!60}}
 \setkomafont{pagenumber}{\sffamily\small\color{black}}
-\ifoot*{\@candidate}
+% Room for a candidate line that wraps over two or three lines.
+\setlength{\footheight}{42pt}
+\ifoot*{\parbox[b]{0.38\textwidth}{\singlespacing\raggedright\USN@candidates}}
 \cfoot*{\thepage}
-\ofoot*{\@semester}
+\ofoot*{\parbox[b]{0.38\textwidth}{\singlespacing\raggedleft\@semester}}
 \pagestyle{scrheadings}
 
 % --- TOC styling ---

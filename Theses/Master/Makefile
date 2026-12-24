@@ -9,8 +9,8 @@ gogo:
 	$(LATEXMK) -gg MasterThesis
 
 clean:
-	latexmk -c
+	$(LATEXMK) -c MasterThesis
 
 distclean:
-	latexmk -C
-	rm -fr auto/
+	$(LATEXMK) -C MasterThesis
+	rm -f MasterThesis.bbl
